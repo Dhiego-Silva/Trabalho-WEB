@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caderno Financeiro</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TELA 1 — Seleção de mês -->
+<div id="tela-meses" class="tela ativa">
+  <div class="caderno">
+
+    <div class="capa">
+      <div>
+        <div class="capa__titulo">Caderno Financeiro</div>
+        <div class="capa__sub">Selecione o mês</div>
+      </div>
+      <div class="espirais" aria-hidden="true">
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+      </div>
+    </div>
+
+    <div class="folha">
+      <div class="furos" aria-hidden="true">
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+      </div>
+
+      <div class="secao">
+        <div class="secao__cabecalho">
+          <span class="secao__titulo">2026</span>
+          <span class="secao__subtitulo">escolha um mês para ver os lançamentos</span>
+        </div>
+
+        <!-- Grade de meses gerada pelo JavaScript -->
+        <div class="grade-meses" id="grade-meses"></div>
+      </div>
+    </div>
+
+    <div class="rodape">
+      <span>pág. 01</span>
+      <span>Projeto Avaliativo — v1.0</span>
+    </div>
+
+  </div>
+</div>
+<!-- TELA 2 — Caderno do mês -->
+<div id="tela-caderno" class="tela">
+  <div class="caderno">
+
+    <div class="capa">
+      <div>
+        <div class="capa__titulo">Caderno Financeiro</div>
+        <div class="capa__sub" id="capa-mes-atual">—</div>
+      </div>
+      <div class="espirais" aria-hidden="true">
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+        <div class="espiral"></div>
+      </div>
+    </div>
+
+    <div class="folha">
+      <div class="furos" aria-hidden="true">
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+        <div class="furo"></div>
+      </div>
+
+      <!-- Seção 1: Resumo do mês -->
+      <div class="secao">
+        <div class="secao__cabecalho">
+          <span class="secao__titulo">Saldo do Mês</span>
+          <button class="btn-voltar" onclick="voltarParaMeses()">← voltar</button>
+        </div>
+        <div class="resumo">
+          <div class="carimbo carimbo--verde">
+            <span class="carimbo__label">Entradas</span>
+            <span class="carimbo__valor" id="total-entradas">R$ 0,00</span>
+          </div>
+          <div class="carimbo carimbo--vermelho">
+            <span class="carimbo__label">Saídas</span>
+            <span class="carimbo__valor" id="total-saidas">R$ 0,00</span>
+          </div>
+          <div class="carimbo carimbo--azul">
+            <span class="carimbo__label">Saldo</span>
+            <span class="carimbo__valor" id="saldo">R$ 0,00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção 2: Formulário de novo lançamento -->
+      <div class="secao">
+        <div class="secao__cabecalho">
+          <span class="secao__titulo">Novo Lançamento</span>
+        </div>
+        <p class="form-nota">* campos obrigatórios</p>
+        <form id="form" novalidate>
+
+          <!-- Tipo: entrada ou saída -->
+          <div class="campo-linha" style="border-bottom:none;margin-bottom:1rem;">
+            <label>Tipo *</label>
+            <div class="tipo-grupo" role="group">
+              <input type="radio" name="tipo" id="tipo-entrada" value="receita" checked />
+              <label for="tipo-entrada">↑ Entrada</label>
+              <input type="radio" name="tipo" id="tipo-saida" value="despesa" />
+              <label for="tipo-saida">↓ Saída</label>
+            </div>
+          </div>
+
+          <!-- Descrição -->
+          <div class="campo-linha" id="campo-descricao">
+            <label for="descricao">Descrição *</label>
+            <input type="text" id="descricao" placeholder="Ex: salário, mercado, aluguel…" maxlength="60" required />
+          </div>
+          <p class="erro-msg" id="erro-descricao">Informe uma descrição para o lançamento.</p>
+
+          <!-- Valor e Data -->
+          <div class="campos-duplos">
+            <div class="campo-linha" id="campo-valor">
+              <label for="valor">Valor R$ *</label>
+              <input type="number" id="valor" placeholder="0,00" min="0.01" step="0.01" required />
+            </div>
+            <div class="campo-linha" id="campo-data">
+              <label for="data">Data *</label>
+              <input type="date" id="data" required />
+            </div>
+          </div>
+          <p class="erro-msg" id="erro-valor">Informe um valor válido maior que zero.</p>
+          <p class="erro-msg" id="erro-data">Selecione uma data para o lançamento.</p>
+
+          <!-- Categoria -->
+          <div class="campo-linha">
+            <label for="categoria">Categoria</label>
+            <select id="categoria">
+              <option value="">—</option>
+              <optgroup label="Entradas">
+                <option>Salário</option>
+                <option>Freelance</option>
+                <option>Investimento</option>
+                <option>Outros</option>
+              </optgroup>
+              <optgroup label="Saídas">
+                <option>Moradia</option>
+                <option>Alimentação</option>
+                <option>Transporte</option>
+                <option>Saúde</option>
+                <option>Educação</option>
+                <option>Lazer</option>
+                <option>Outros</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <button type="button" class="btn-registrar" onclick="registrarLancamento()">+ Registrar lançamento</button>
+          <p class="sucesso-msg" id="sucesso-msg">✓ Lançamento registrado com sucesso!</p>
+        </form>
+      </div>
+
+      <!-- Seção 3: Histórico de lançamentos -->
+      <div class="secao">
+        <div class="secao__cabecalho">
+          <span class="secao__titulo">Histórico</span>
+          <span class="secao__subtitulo" id="contagem">0 lançamentos</span>
+        </div>
+        <div class="tabela-cabecalho">
+          <span>Data</span>
+          <span>Descrição</span>
+          <span style="text-align:right">Categoria</span>
+          <span style="text-align:right">Valor</span>
+          <span></span>
+        </div>
+        <div id="lista-lancamentos">
+          <p class="historico-vazio">Nenhum lançamento registrado ainda.</p>
+        </div>
+      </div>
+
+    </div><!-- /folha -->
+
+    <div class="rodape">
+      <span id="rodape-mes">pág. 01</span>
+      <span>Projeto Avaliativo — v1.0</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
